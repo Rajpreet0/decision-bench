@@ -1,0 +1,2804 @@
+[
+  {
+    "id": "bk-01",
+    "message": "Hi! Can I book a spot in tomorrow's 7am vinyasa class?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-02",
+    "message": "is there still space in hot yoga tonight at 6:30? want to come",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-03",
+    "message": "I'd like to sign up for the beginner yoga class on Saturday morning.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-04",
+    "message": "Book me in for yin yoga on Thursday please 🙏",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-05",
+    "message": "hey, can i reserve 2 spots for the sunset flow on friday? me and my sister",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-06",
+    "message": "Do you have any spots left in the prenatal yoga class next Monday? I'd like to join.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-07",
+    "message": "I want to try the reformer pilates class this weekend, how do I book?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-08",
+    "message": "Please add me to the waitlist for the 12pm power yoga.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-09",
+    "message": "Could you book me into the Wednesday 8pm restorative session?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-10",
+    "message": "first time here! want to book the intro class, which day works best?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-11",
+    "message": "Can I join the lunchtime express class today? I'll be there at 12.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-12",
+    "message": "reserve a mat for me at sunday 10am ashtanga thx",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-13",
+    "message": "Hello, I'd like to book a private session with Maria sometime next week.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-14",
+    "message": "Is the 6am class tomorrow full? If not please put me down.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-15",
+    "message": "Booking request: aerial yoga, Saturday 2pm, 1 person.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-16",
+    "message": "can u sign me up for hatha on tuesday evening",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-17",
+    "message": "I'm visiting the city for a week and want to drop in on a class on Tuesday. Can I book one?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-18",
+    "message": "Hi there, I'd love to join the meditation class on Friday night. Is there room?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-19",
+    "message": "I want to book the kids yoga class for my 8 year old on Saturday.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-20",
+    "message": "Put me in tonight's hot vinyasa pls, I'll bring my own mat",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-21",
+    "message": "Can I book three classes this week: Mon, Wed and Fri at 7am?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-22",
+    "message": "Hey, I saw the new mobility workshop on Insta. I'd like to grab a spot!",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-23",
+    "message": "Can I book the 5:30 pm yin class here or do I have to use the app? I want to come.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-24",
+    "message": "spot in core flow tmrw?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-25",
+    "message": "Could you please register me for the beginners' series starting next month?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-26",
+    "message": "I'd like to attend the full moon yoga event on the 20th, one ticket please.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-27",
+    "message": "Good morning! Any availability for mat pilates at 9 today? I'd like to come.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-28",
+    "message": "my friend recommended your studio, can I book a trial class on thursday?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-29",
+    "message": "Need a spot in the Sunday stretch class, my legs are dead after the marathon 😅",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-30",
+    "message": "Pls book me + my partner into couples yoga on Valentine's Day",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-31",
+    "message": "Can I still get into the 7:15 class tonight? I'm leaving work now.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "bk-32",
+    "message": "I want to join the outdoor yoga in the park this Saturday. How do I sign up?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-33",
+    "message": "Hallo! Sorry for my English. I want book yoga class Friday 18 o'clock.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "bk-34",
+    "message": "Reserve me for the 10am gentle yoga on Wed, thanks!",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-01",
+    "message": "Hi, I need to cancel my spot in tomorrow's 7am class.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-02",
+    "message": "pls cancel my booking for hot yoga tonight, feeling sick 🤒",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-03",
+    "message": "I won't be able to make it to Saturday's workshop, please cancel my reservation.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-04",
+    "message": "Can you remove me from the 6pm vinyasa today?",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-05",
+    "message": "Cancel my Thursday yin class please.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-06",
+    "message": "Something came up at work, so I have to cancel tonight's session. Sorry!",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-07",
+    "message": "I booked the aerial class by mistake, can you cancel it?",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-08",
+    "message": "Please cancel both of my bookings for next week, I'm going on vacation.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-09",
+    "message": "not coming to pilates tmrw, cancel pls",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-10",
+    "message": "Hello, I'd like to cancel my private session with Maria on Monday.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-11",
+    "message": "My daughter is sick, please cancel her kids yoga spot on Saturday.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-12",
+    "message": "I need to drop out of the beginners' series, can you cancel my registration?",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-13",
+    "message": "can u take me off the list for sunday 10am? cant make it",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-14",
+    "message": "Please cancel my ticket for the full moon event, I can't attend anymore.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-15",
+    "message": "I double booked myself. Cancel the 12pm power yoga, keep the 6pm one.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-16",
+    "message": "Unfortunately I have to cancel my spot in the meditation class tonight.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-17",
+    "message": "Cancel class tomorrow morning. Thanks",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-18",
+    "message": "I won't make it to the 5:30 yin class, please free up my spot for someone else.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-19",
+    "message": "Can you cancel my booking for the outdoor yoga? The weather looks bad.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-20",
+    "message": "Please cancel my 3 classes this week, I'm travelling for work.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-21",
+    "message": "Hi, how do I cancel a class I booked in the app? It's the Friday 7am one.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-22",
+    "message": "cancel me from hatha tues evening",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-23",
+    "message": "Is it too late to cancel tonight's class? I really can't make it.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-24",
+    "message": "Need to cancel my reformer session on Saturday, sorry for the short notice!",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-25",
+    "message": "Remove my booking for the couples yoga class, we broke up 😬",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-26",
+    "message": "Please cancel my spot for tomorrow's 6am, my alarm and I are not friends.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-27",
+    "message": "I have a doctor's appointment, so I need to cancel Wednesday's restorative class.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-28",
+    "message": "Hello, I'd like to cancel the trial class I booked for Thursday.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-29",
+    "message": "pls cancel sunset flow fri for 2 people (me + sister)",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-30",
+    "message": "Can you cancel the workshop booking under the name Jenna Park?",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-31",
+    "message": "Not going to make the lunchtime class today, cancel it please.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "cn-32",
+    "message": "Kindly cancel my booking for the 10am gentle yoga on Wednesday.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-33",
+    "message": "Hi! Cancel my aerial yoga on Saturday, family stuff came up.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "cn-34",
+    "message": "Hallo, I must cancel my yoga Friday, I am not coming.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-01",
+    "message": "Can I move my 7am class tomorrow to the 6pm one instead?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-02",
+    "message": "I booked yin on Thursday but need to switch to Friday, is that possible?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-03",
+    "message": "Hi, could you reschedule my private session with Maria from Monday to Wednesday?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-04",
+    "message": "pls move me from tonight's hot yoga to tomorrow night",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-05",
+    "message": "Can I swap my Saturday workshop spot for the one next month?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-06",
+    "message": "Running late from work, can I switch to the 7:15 class instead of 6pm?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-07",
+    "message": "Is it possible to change my reformer booking from 9am to 11am?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-08",
+    "message": "I'd like to move my kids yoga booking to Sunday instead of Saturday.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-09",
+    "message": "Can u push my pilates to next week same time?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-10",
+    "message": "Change my Wednesday restorative to Thursday please.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-11",
+    "message": "I have a meeting at noon, could I move to the 5:30 pm class today?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-12",
+    "message": "Hi, can I transfer my full moon event ticket to the next one?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-13",
+    "message": "Need to reschedule my trial class, Thursday doesn't work anymore. Maybe next Tuesday?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-14",
+    "message": "Can we move both of our spots in sunset flow from Friday to Saturday?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-15",
+    "message": "switch me from vinyasa 6pm to yin 8pm tonight pls",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-16",
+    "message": "Could I move tomorrow's 6am to the 7am? 6 is too early for me lol",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-17",
+    "message": "I'd like to change the date of my aerial class to the following weekend.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-18",
+    "message": "Hey, possible to shift my Monday prenatal class to Wednesday?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-19",
+    "message": "Please move my 3 classes this week to next week, same days and times.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-20",
+    "message": "Can I move my booking from the outdoor yoga to the indoor class at the same time?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-21",
+    "message": "Hi there! Can I change my hatha booking from Tuesday evening to Tuesday morning?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-22",
+    "message": "moving house on saturday, can I do the stretch class on sunday instead?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-23",
+    "message": "Instead of the Friday meditation, could you put me in the Monday one?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-24",
+    "message": "Is there a way to move my class to a later time today?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-25",
+    "message": "Could I move my series registration to the next intake?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-26",
+    "message": "My flight got delayed, can I switch tonight's class for tomorrow's?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-27",
+    "message": "Change my 10am gentle yoga Wed → Fri same time 🙏",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-28",
+    "message": "Can I swap my spot in the 12pm power yoga for the 1pm express?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-29",
+    "message": "I'd like to postpone my private session by one week.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-30",
+    "message": "Hi, can you move our couples class booking to the 21st?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-31",
+    "message": "Need to move tomorrow's ashtanga to Sunday, thanks!",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "rs-32",
+    "message": "Could I go to the evening class instead of the morning one I booked?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-33",
+    "message": "Hallo, can I change my yoga Friday to Saturday please?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "rs-34",
+    "message": "Plans changed, can my Thursday booking be moved to the same class next week?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-01",
+    "message": "How much is the monthly unlimited membership?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-02",
+    "message": "What's the difference between the 10-class pass and the monthly plan?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-03",
+    "message": "Do you have a membership that includes the pilates classes too?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-04",
+    "message": "Can I pause my membership while I'm away for a month?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-05",
+    "message": "how do i end my membership? moving to another city",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-06",
+    "message": "Is there a contract or can I cancel the monthly plan anytime?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-07",
+    "message": "What payment methods do you accept? Can I pay with PayPal?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-08",
+    "message": "When does my membership renew each month?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-09",
+    "message": "Do workshops cost extra if I have the 5-class pack?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-10",
+    "message": "How long is a class pass valid for?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-11",
+    "message": "Hi! What are your prices for a single class?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-12",
+    "message": "Can I share my membership with my husband?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-13",
+    "message": "Is there an annual plan available?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-14",
+    "message": "Does the basic membership include hot yoga or only regular classes?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-15",
+    "message": "how many classes per week can I take with the standard plan",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-16",
+    "message": "I want to upgrade from the 10-class pass to unlimited, how does that work?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-17",
+    "message": "Do you offer corporate memberships for teams?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-18",
+    "message": "Hey, where can I see how many classes are left on my pass?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-19",
+    "message": "Can I get an invoice for my membership for my company?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-20",
+    "message": "If I buy the intro month, does it auto-renew afterwards?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-21",
+    "message": "Is mat rental included in the membership price?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-22",
+    "message": "What's the best plan if I want to come twice a week?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-23",
+    "message": "Can I downgrade my plan next month? I'm not using all the classes.",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-24",
+    "message": "Do unused classes roll over to the next month?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-25",
+    "message": "Hi, does the membership include access to the sauna?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-26",
+    "message": "How do I change the credit card on my account for the monthly payments?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-27",
+    "message": "Are workshops included in unlimited or are they extra?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-28",
+    "message": "Is there a joining fee for new members?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-29",
+    "message": "What's the notice period if I want to end my membership?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-30",
+    "message": "how much is it for 1 month all classes",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-31",
+    "message": "Can I freeze my plan during the summer holidays?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "mb-32",
+    "message": "Do you have family plans?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-33",
+    "message": "Hallo, what costs the monthly yoga?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "mb-34",
+    "message": "Do I need a membership for the outdoor classes, or can I just pay per class?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-01",
+    "message": "Do you have a student discount?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-02",
+    "message": "My promo code SUMMER20 isn't on the website anymore, is it still valid?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-03",
+    "message": "Is there a discount for seniors?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-04",
+    "message": "Hi! Any promo codes for first-time visitors?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-05",
+    "message": "Do you have any Black Friday deals on memberships?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-06",
+    "message": "I got a referral code from my friend, where do I enter it?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-07",
+    "message": "Is there a discount if I bring a friend?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-08",
+    "message": "Do you give discounts to healthcare workers?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-09",
+    "message": "Any coupon for the reformer classes?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-10",
+    "message": "Do I get something for referring my coworkers?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-11",
+    "message": "Is the NEWYOU code still active in January?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-12",
+    "message": "Can I use two discount codes at once?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-13",
+    "message": "Do you offer a military discount?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-14",
+    "message": "hey is there a discount for couples or families?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-15",
+    "message": "Is there a reduced rate for people who are unemployed?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-16",
+    "message": "Where can I find your current promo codes?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-17",
+    "message": "I saw an Instagram ad with 30% off, how do I get that?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-18",
+    "message": "Do teachers get a discount?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-19",
+    "message": "Is there an early-bird price for the workshop?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-20",
+    "message": "Is there a discount code for the annual plan?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-21",
+    "message": "Hi, is there a student discount for the monthly plan?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-22",
+    "message": "Do you have any Christmas specials or promo codes?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-23",
+    "message": "Does my FitCo gym membership give me a partner discount here?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-24",
+    "message": "I'm a uni student, is there a reduced price?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-25",
+    "message": "my discount code says expired but it should be valid until the end of the month?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-26",
+    "message": "Is there a discount for signing up to the newsletter?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-27",
+    "message": "Do you offer discounts on prenatal classes for pregnant women?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-28",
+    "message": "Where do I put in the voucher code in the app?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-29",
+    "message": "Is there a loyalty discount after a year of membership?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-30",
+    "message": "Any deals on the 10-class pack this month?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-31",
+    "message": "Do you have a discount for students under 25?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "dc-32",
+    "message": "Is the first class free or discounted?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-33",
+    "message": "Hallo, have you discount for students?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "dc-34",
+    "message": "Do employees of partner companies get a reduced rate? I work at Acme.",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-01",
+    "message": "I was charged twice for my membership this month. Please fix this.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-02",
+    "message": "My card payment failed when I tried to pay for my pass, what's going on?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-03",
+    "message": "I hurt my back in yesterday's class and I'm in a lot of pain. Who can I talk to?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-04",
+    "message": "The instructor this morning was really rude to me. I want to make a complaint.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-05",
+    "message": "I want a refund for the workshop, it was nothing like described.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-06",
+    "message": "The changing room was filthy today. This is unacceptable for what I pay.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-07",
+    "message": "Someone stole my phone from the lockers. I need to speak to the manager.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-08",
+    "message": "I ended my membership 2 months ago and you're still charging me!!",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-09",
+    "message": "Your app keeps crashing and all my booked classes are gone.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-10",
+    "message": "I think I left my water bottle and jacket in studio 2 yesterday, can someone check?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-11",
+    "message": "There's a man in the evening class who keeps making me uncomfortable. I don't feel safe.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-12",
+    "message": "I was charged 89€ but the plan is 69€. Why?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-13",
+    "message": "I need to talk to a real person please, not a bot.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-14",
+    "message": "The heating was broken in hot yoga, I paid for nothing. I want my money back.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-15",
+    "message": "I'm pregnant and felt dizzy during class. Can a teacher call me about whether it's safe to continue?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-16",
+    "message": "My direct debit bounced and now my bank charged me a fee. What happened?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-17",
+    "message": "This is the third time my booking disappeared. I'm really frustrated.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-18",
+    "message": "I'd like to speak to the owner about a partnership proposal.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-19",
+    "message": "The instructor pushed me into a pose too hard and my knee has hurt ever since.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-20",
+    "message": "I was turned away at the door even though I had a booking!",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-21",
+    "message": "Can someone call me back? It's urgent.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-22",
+    "message": "I want to file a formal complaint about the noise from your studio at night.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-23",
+    "message": "The refund you promised two weeks ago still hasn't arrived.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-24",
+    "message": "I got an email saying my payment failed but my bank says it went through.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-25",
+    "message": "hey your website shows a price of 49 but I paid 59, explain?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-26",
+    "message": "i'm really disappointed. waited 20 min and the teacher never showed up",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-27",
+    "message": "Please delete all my personal data from your system (GDPR request).",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-28",
+    "message": "My account got locked and I can't log in to book anything.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-29",
+    "message": "The class was overbooked and I had to put my mat in the hallway. Not ok.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-30",
+    "message": "Who do I talk to about a payment on my statement that I don't recognize?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-31",
+    "message": "I fainted in hot yoga last week and nobody followed up with me.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "dev",
+    "note": ""
+  },
+  {
+    "id": "es-32",
+    "message": "You charged my card after I paused my membership. Please refund.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-33",
+    "message": "Hallo, I pay two times this month, please help.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "es-34",
+    "message": "I have a complicated question about my late husband's membership, can someone contact me?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "test",
+    "note": ""
+  },
+  {
+    "id": "am-01",
+    "message": "My card failed and I am kinda annoyed, can I still come tonight?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Payment failure plus wish to attend."
+  },
+  {
+    "id": "am-02",
+    "message": "I can't come Thursday. Put me in Friday instead, or just cancel if it's full.",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Reschedule with cancel as fallback."
+  },
+  {
+    "id": "am-03",
+    "message": "How much is a drop-in and can I book one for tomorrow 7am?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Price question plus booking."
+  },
+  {
+    "id": "am-04",
+    "message": "Please cancel tonight's class and my membership too, I'm moving away.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Two cancellations: booking first, then membership."
+  },
+  {
+    "id": "am-05",
+    "message": "Can I use my student discount when I book the Saturday workshop?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Discount question in a booking context."
+  },
+  {
+    "id": "am-06",
+    "message": "I hurt my wrist, so I need to cancel this week's classes.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Injury is mentioned, rule 1 applies."
+  },
+  {
+    "id": "am-07",
+    "message": "I was late and the door was already locked, can I move to the next class?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Mild problem, main ask is moving."
+  },
+  {
+    "id": "am-08",
+    "message": "Is the 10-class pass cheaper with a promo code?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Pass plus promo code."
+  },
+  {
+    "id": "am-09",
+    "message": "The app won't let me cancel my booking for tomorrow.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Technical problem while cancelling."
+  },
+  {
+    "id": "am-10",
+    "message": "Why is the unlimited plan so expensive? Other studios are way cheaper.",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "escalate_to_human",
+      "discount_code"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Price question with complaint tone."
+  },
+  {
+    "id": "am-11",
+    "message": "I booked hot yoga but I think I'd prefer yin, same time?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Switch class type."
+  },
+  {
+    "id": "am-12",
+    "message": "Can I get a refund for tonight's class if I cancel now?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Refund request, rule 1 applies."
+  },
+  {
+    "id": "am-13",
+    "message": "Do you have anything for beginners? I've never done yoga.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Vague interest in attending."
+  },
+  {
+    "id": "am-14",
+    "message": "thinking about joining, what do you recommend?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Vague membership interest."
+  },
+  {
+    "id": "am-15",
+    "message": "My friend gave me her pass, can I use it tonight?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Pass rules plus attending."
+  },
+  {
+    "id": "am-16",
+    "message": "I'm on the waitlist for 6pm, if I don't get in can you put me in 7:15?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "reschedule"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Conditional booking."
+  },
+  {
+    "id": "am-17",
+    "message": "The code FRIEND10 gave me an error at checkout and my card was charged full price.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "discount_code"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Discount problem led to a wrong charge."
+  },
+  {
+    "id": "am-18",
+    "message": "Can I pause my membership? I'm pregnant and my doctor says no hot yoga.",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Health context, but the ask is a pause."
+  },
+  {
+    "id": "am-19",
+    "message": "I didn't show up yesterday, will I be charged a no-show fee?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Policy question about fees."
+  },
+  {
+    "id": "am-20",
+    "message": "Hey, do you still have the January deal or is it too late to sign up?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Deal plus sign-up."
+  },
+  {
+    "id": "am-21",
+    "message": "Is there space tonight? If not, cancel my Thursday so I can come another day.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "reschedule",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Booking with conditional cancel."
+  },
+  {
+    "id": "am-22",
+    "message": "ok so i booked twice by accident and got charged twice",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Double charge."
+  },
+  {
+    "id": "am-23",
+    "message": "can i bring my kid to my class on saturday?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "escalate_to_human",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Unclear rules question about attending."
+  },
+  {
+    "id": "am-24",
+    "message": "I'm not happy with the class times, could you add an evening yin?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Feedback for staff."
+  },
+  {
+    "id": "am-25",
+    "message": "What's the cancellation policy? I might not make it tomorrow.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Policy question with likely cancellation."
+  },
+  {
+    "id": "am-26",
+    "message": "Do I need to bring my own mat for the reformer class I booked?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Out of scope: general info."
+  },
+  {
+    "id": "am-27",
+    "message": "Where are you located and is there parking?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Out of scope: location."
+  },
+  {
+    "id": "am-28",
+    "message": "Is the student discount also valid for the workshop on the 20th? I want to come.",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Discount plus booking."
+  },
+  {
+    "id": "am-29",
+    "message": "Can my sister take my spot tonight since I can't go?",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking",
+      "reschedule",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Transfer of a booking to another person."
+  },
+  {
+    "id": "am-30",
+    "message": "I was charged for a class I cancelled on time.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Wrong charge."
+  },
+  {
+    "id": "am-31",
+    "message": "Is it ok to do hot yoga with high blood pressure? I've booked for Friday.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Health and safety."
+  },
+  {
+    "id": "am-32",
+    "message": "Could you upgrade me to unlimited and book me into tomorrow's 7am?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Upgrade first, then booking."
+  },
+  {
+    "id": "am-33",
+    "message": "Do you have a cheaper option? 89 a month is a lot for me right now.",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "discount_code"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Cheaper plan vs. discount."
+  },
+  {
+    "id": "am-34",
+    "message": "I want to cancel. 😡",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "cancel_booking",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Unclear what to cancel, angry."
+  },
+  {
+    "id": "am-35",
+    "message": "need to change my plan",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "reschedule"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Plan could mean membership or schedule."
+  },
+  {
+    "id": "am-36",
+    "message": "can I come in late? running 10 min behind",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "reschedule"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Out of scope: late arrival."
+  },
+  {
+    "id": "am-37",
+    "message": "Tomorrow's teacher is Anna right? If so book me, if not I'll skip.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Conditional booking."
+  },
+  {
+    "id": "am-38",
+    "message": "Your new prices are a joke. Is there at least a discount for long-time members?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code",
+      "escalate_to_human",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Complaint tone, but asks for a discount."
+  },
+  {
+    "id": "am-39",
+    "message": "pls cancel",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking",
+      "membership_question",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "No context."
+  },
+  {
+    "id": "am-40",
+    "message": "Hi, I'd like to come Thursday but I'm not sure my pass still has classes left.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "membership_question"
+    ],
+    "ambiguous": true,
+    "split": "dev",
+    "note": "Booking plus pass balance."
+  },
+  {
+    "id": "am-41",
+    "message": "I got sick in the middle of class and had to leave, can I get that class back?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "reschedule",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Health incident plus credit request."
+  },
+  {
+    "id": "am-42",
+    "message": "Can I swap my 10-class pass for a gift card for my mom?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "escalate_to_human"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Unusual pass request."
+  },
+  {
+    "id": "am-43",
+    "message": "lol the 6am class is brutal, any chance of a later one on Mondays?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "reschedule"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Schedule feedback."
+  },
+  {
+    "id": "am-44",
+    "message": "Booked yin for tonight but the promo price wasn't applied, can you fix it before class?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human",
+      "discount_code"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Wrong charge with promo."
+  },
+  {
+    "id": "am-45",
+    "message": "Do I lose my booking if my membership expires tomorrow?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question",
+      "book_class"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Membership rules about bookings."
+  },
+  {
+    "id": "am-46",
+    "message": "Can I book the private session with Maria and pay with my student discount?",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class",
+      "discount_code"
+    ],
+    "ambiguous": true,
+    "split": "test",
+    "note": "Booking plus discount."
+  }
+]

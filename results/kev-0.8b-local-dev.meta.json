@@ -1,0 +1,12 @@
+{
+  "model": {
+    "name": "kev-0.8b-local",
+    "adapter": "systemone",
+    "baseUrl": "ollama",
+    "model": "kev:0.8b-mxfp8"
+  },
+  "split": "dev",
+  "criteriaHash": "60f2c7e31c4b",
+  "date": "2026-12-13T18:42:23.167Z",
+  "node": "v22.20.0"
+}

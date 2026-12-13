@@ -1,0 +1,112 @@
+[
+  {
+    "id": "de-01",
+    "message": "Meine Karte wurde abgelehnt, kann ich heute Abend trotzdem kommen?",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-02",
+    "message": "Hallo, ich möchte mich für den Yin-Kurs am Donnerstag anmelden.",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-03",
+    "message": "Bitte meinen Platz morgen um 7 Uhr stornieren, bin krank.",
+    "expected": "cancel_booking",
+    "acceptable": [
+      "cancel_booking"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-04",
+    "message": "Kann ich meinen Kurs von Freitag auf Samstag verschieben?",
+    "expected": "reschedule",
+    "acceptable": [
+      "reschedule"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-05",
+    "message": "Was kostet die Monatsmitgliedschaft?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-06",
+    "message": "Gibt es einen Rabatt für Studierende?",
+    "expected": "discount_code",
+    "acceptable": [
+      "discount_code"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-07",
+    "message": "Mir wurde diesen Monat doppelt abgebucht!",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-08",
+    "message": "Ich habe mir in der Stunde gestern den Rücken verletzt.",
+    "expected": "escalate_to_human",
+    "acceptable": [
+      "escalate_to_human"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-09",
+    "message": "Kann ich meine Mitgliedschaft im Sommer pausieren?",
+    "expected": "membership_question",
+    "acceptable": [
+      "membership_question"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  },
+  {
+    "id": "de-10",
+    "message": "Ist im Hot Yoga heute noch was frei? Würde gern kommen 🙏",
+    "expected": "book_class",
+    "acceptable": [
+      "book_class"
+    ],
+    "ambiguous": false,
+    "split": "demo",
+    "note": ""
+  }
+]

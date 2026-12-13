@@ -1,0 +1,19 @@
+{
+  "question": "intent",
+  "type": "choice",
+  "instructions": "Classify this customer message sent to a yoga studio. Pick the single category that best matches what the customer needs.",
+  "criteria": {
+    "book_class": "Wants to book, join, reserve or get on the waitlist for a class, workshop, event or private session, including asking whether there is still space so they can come.",
+    "cancel_booking": "Wants to cancel or drop an existing class, workshop or session booking without moving it to another time. Ending a whole membership is not this category.",
+    "reschedule": "Wants to move an existing booking to a different time, day or class, so they still attend, just at another time.",
+    "membership_question": "General questions about memberships, class passes, prices, what a plan includes, renewal, pausing, upgrading or ending a membership, or accepted payment methods. Only when nothing has gone wrong.",
+    "discount_code": "Asks about any discount or reduced price: promo, coupon, voucher or referral codes, and student, senior, family or other special rates.",
+    "escalate_to_human": "Needs a staff member: complaints, billing problems (charged twice, wrong amount, failed payment, unknown charge), refunds, injuries or health and safety concerns, lost items, account or app problems, or anything the other categories do not cover."
+  },
+  "labeling_rules": [
+    "If a message contains a payment problem, complaint, injury, safety issue or technical problem, the label is escalate_to_human, even if it also asks for something else.",
+    "Any question about a discount or reduced price is discount_code, also when it mentions a membership plan.",
+    "Ending or pausing a membership is membership_question; cancelling a single booking is cancel_booking.",
+    "When a message asks for two things, the label is the action that needs to happen first; the other one goes into acceptable."
+  ]
+}

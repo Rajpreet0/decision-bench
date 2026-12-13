@@ -1,0 +1,6 @@
+[
+    {"name": "kev-0.8b-local",  "adapter": "systemone", "baseUrl": "ollama",     "model": "kev:0.8b-mxfp8"},
+    {"name": "jev-1.13",        "adapter": "systemone", "baseUrl": "openrouter", "model": "typesafe/jev-1.13"},
+    {"name": "kev-4b",          "adapter": "systemone", "baseUrl": "openrouter", "model": "jaredpalmer/kev-4b"},
+    {"name": "gpt-4o-mini",     "adapter": "chat",      "baseUrl": "openrouter", "model": "openai/gpt-4o-mini"}
+]

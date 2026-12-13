@@ -1,0 +1,12 @@
+{
+  "model": {
+    "name": "gpt-4o-mini",
+    "adapter": "chat",
+    "baseUrl": "openrouter",
+    "model": "openai/gpt-4o-mini"
+  },
+  "split": "dev",
+  "criteriaHash": "60f2c7e31c4b",
+  "date": "2026-12-13T18:44:11.901Z",
+  "node": "v22.20.0"
+}
