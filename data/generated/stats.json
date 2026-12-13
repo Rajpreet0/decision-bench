@@ -1,0 +1,21 @@
+{
+  "raw": 3018,
+  "droppedInReview": 0,
+  "unreviewedDisputed": 0,
+  "exactDuplicates": 9,
+  "nearDuplicates": 5,
+  "kept": 3004,
+  "ambiguous": 498,
+  "perLabel": {
+    "cancel_booking": 495,
+    "book_class": 516,
+    "reschedule": 499,
+    "membership_question": 471,
+    "escalate_to_human": 527,
+    "discount_code": 496
+  },
+  "judgeAgreement": 99.5,
+  "auditSample": 45,
+  "auditCorrected": 2,
+  "auditCorrectedPct": 4.4
+}
