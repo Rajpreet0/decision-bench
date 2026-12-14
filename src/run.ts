@@ -1,96 +1,70 @@
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+// npm run bench -- --model <name|all> --split <split> [--project <slug>] [--fresh]
 import { parseArgs } from "node:util";
-import { models } from "./config.js";
-import { classify } from "./classify.js";
-import { HttpError, type Prediction } from "./types.js";
-
-type Row = {
-  id: string; message: string; expected: string; acceptable: string[];
-  ambiguous: boolean; split: string; note: string;
-};
+import { loadModels } from "./config.js";
+import { runModel } from "./bench.js";
+import { loadProject } from "./project.js";
 
 const { values } = parseArgs({
   options: {
-    model: { type: "string" },
-    split: { type: "string", default: "dev" }, // dev | test | demo | all
-    data: { type: "string", default: "data/dataset.json" },
+    project: { type: "string" }, // folder name in projects/ (default: studio-flow)
+    model: { type: "string" }, // a name from models.json, or "all"
+    split: { type: "string", default: "dev" }, // dev | test | large | … | all
+    fresh: { type: "boolean", default: false }, // delete earlier results of this model + split first
   },
 });
 
-const m = models.find((x) => x.name === values.model);
-if (!m) throw new Error(`Unknown model "${values.model}". Available: ${models.map((x) => x.name).join(", ")}`);
+const p = loadProject(values.project);
+const split = values.split!;
+if (!/^[a-z0-9_]+$/.test(split)) throw new Error(`Split names may only use a-z, 0-9 and _ (got "${split}")`);
 
-const rows: Row[] = JSON.parse(readFileSync(values.data!, "utf8")).filter(
-  (r: Row) => values.split === "all" || r.split === values.split
-);
-
-mkdirSync("results", { recursive: true });
-const out = `results/${m.name}-${values.split}.jsonl`;
-
-// Metadata: when, with which model, with which version of the criteria
-const criteriaHash = createHash("sha256").update(readFileSync("data/criteria.json")).digest("hex").slice(0, 12);
-writeFileSync(
-  `results/${m.name}-${values.split}.meta.json`,
-  JSON.stringify({ model: m, split: values.split, criteriaHash, date: new Date().toISOString(), node: process.version }, null, 2)
-);
-
-// Resume: skip ids that are already in the results file
-const done = new Set<string>();
-if (existsSync(out)) {
-  for (const line of readFileSync(out, "utf8").split("\n")) if (line.trim()) done.add(JSON.parse(line).id);
+const models = loadModels();
+const selected = values.model === "all" ? models : models.filter((x) => x.name === values.model);
+if (!selected.length) {
+  throw new Error(
+    `Unknown model "${values.model ?? ""}". Use --model all or one of: ${models.map((x) => x.name).join(", ")}`,
+  );
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function withRetry(fn: () => Promise<Prediction>) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return { p: await fn(), attempts: attempt };
-    } catch (e) {
-      const retryable =
-        (e instanceof HttpError && (e.status === 429 || e.status >= 500)) || e instanceof TypeError; // TypeError = network error
-      if (!retryable || attempt === 4) throw e;
-      await sleep(1000 * 2 ** (attempt - 1)); // 1 s, 2 s, 4 s
-    }
-  }
-}
-
-// Warm-up: loads the model, not measured
-try {
-  await classify(m, "Hello, what time do you open on Sundays?");
-} catch (e) {
-  throw new Error(`Warm-up failed: ${(e as Error).message}`);
-}
-
-console.log(`${m.name} | split=${values.split} | ${rows.length} messages | ${done.size} already done | criteria ${criteriaHash}`);
-
-let i = 0, strict = 0, total = 0;
-for (const r of rows) {
-  i++;
-  if (done.has(r.id)) continue;
-
-  let record: Record<string, unknown>;
+const failed: string[] = [];
+for (const m of selected) {
+  let strict = 0;
+  let n = 0;
+  let cost = 0;
   try {
-    const { p, attempts } = await withRetry(() => classify(m, r.message));
-    record = {
-      id: r.id, model: m.name, predicted: p.predicted, expected: r.expected, acceptable: r.acceptable,
-      ambiguous: r.ambiguous, correctStrict: p.predicted === r.expected,
-      correctLenient: r.acceptable.includes(p.predicted),
-      probabilities: p.probabilities ?? null, confidence: p.confidence ?? null,
-      latencyMs: Math.round(p.latencyMs), inputTokens: p.inputTokens ?? null,
-      outputTokens: p.outputTokens ?? null, costUsd: p.costUsd, attempts, error: null,
-    };
+    await runModel(p, m, split, {
+      fresh: values.fresh,
+      onEvent: (e) => {
+        if (e.type === "start") {
+          console.log(
+            `\n${p.bench.name} · ${m.name} · split=${split} · ${e.total} messages · ${e.done} already done · criteria ${e.criteriaHash} · prompt ${e.promptHash}`,
+          );
+        } else if (e.type === "result") {
+          const r = e.record;
+          n++;
+          cost += r.costUsd ?? 0;
+          if (r.correctStrict) strict++;
+          const mark = r.error ? "ERR" : r.correctStrict ? " ✓ " : " ✗ ";
+          const w = String(e.total).length;
+          console.log(
+            `[${String(e.index).padStart(w)}/${e.total}] ${mark} ${r.id.padEnd(10)} ${String(r.predicted).padEnd(20)} (expected: ${r.expected})`,
+          );
+        } else if (e.type === "finish") {
+          console.log(
+            n
+              ? `Done: ${strict}/${n} strictly correct (${((100 * strict) / n).toFixed(1)} %), $${cost.toFixed(4)}`
+              : `Nothing to do: all ${e.total} messages are already done. Use --fresh to run again.`,
+          );
+        }
+      },
+    });
   } catch (e) {
-    record = { id: r.id, model: m.name, predicted: null, expected: r.expected, acceptable: r.acceptable,
-      ambiguous: r.ambiguous, correctStrict: false, correctLenient: false, error: (e as Error).message };
+    if (selected.length === 1) throw e;
+    console.error(`\n${m.name} skipped: ${(e as Error).message}`);
+    failed.push(m.name);
   }
-
-  appendFileSync(out, JSON.stringify(record) + "\n");
-  total++;
-  if (record.correctStrict) strict++;
-  const mark = record.error ? "ERR" : record.correctStrict ? " ✓ " : " ✗ ";
-  console.log(`[${String(i).padStart(3)}/${rows.length}] ${mark} ${r.id.padEnd(6)} ${String(record.predicted).padEnd(20)} (expected: ${r.expected})`);
 }
-
-if (total) console.log(`\nDone: ${strict}/${total} strictly correct (${((100 * strict) / total).toFixed(1)} %) → ${out}`);
+if (failed.length) {
+  console.error(`\nNot finished: ${failed.join(", ")}`);
+  process.exitCode = 1;
+}
+console.log(`\nNext: npm run report -- --project ${p.slug} --split ${split}`);

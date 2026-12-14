@@ -1,0 +1,16 @@
+{
+  "model": {
+    "name": "kev-4b",
+    "adapter": "systemone",
+    "baseUrl": "openrouter",
+    "model": "jaredpalmer/kev-4b"
+  },
+  "split": "test",
+  "rows": 301,
+  "criteriaHash": "77f70f01cf16",
+  "promptHash": "41604ed46659",
+  "datasetHash": "da86c21940a4",
+  "date": "2026-12-14T10:01:03.354Z",
+  "node": "v22.20.0",
+  "finishedAt": "2026-12-14T10:03:53.725Z"
+}

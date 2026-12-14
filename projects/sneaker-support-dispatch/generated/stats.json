@@ -1,0 +1,21 @@
+{
+  "raw": 302,
+  "droppedInReview": 0,
+  "unreviewedDisputed": 0,
+  "exactDuplicates": 1,
+  "nearDuplicates": 0,
+  "kept": 301,
+  "ambiguous": 50,
+  "perLabel": {
+    "order_status": 42,
+    "support_escalation": 92,
+    "delivery_issues": 42,
+    "returns_and_exchanges": 40,
+    "sizing_and_fit": 43,
+    "promo_and_discounts": 42
+  },
+  "judgeAgreement": 99.7,
+  "auditSample": 0,
+  "auditCorrected": 0,
+  "auditCorrectedPct": null
+}

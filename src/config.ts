@@ -1,27 +1,26 @@
+// Global settings shared by every project: the models to compare and how to reach them
 import "dotenv/config";
-import { readFileSync } from "node:fs";
-import type { Criteria, ModelConfig } from "./types.js";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import type { ModelConfig } from "./types.js";
 
-export const criteria: Criteria = JSON.parse(readFileSync("data/criteria.json", "utf8"));
+export const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+export const writeJson = (path: string, data: unknown) => writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
 
-const dataset = JSON.parse(readFileSync("data/dataset.json", "utf8"));
-const missing = [...new Set(dataset.flatMap((r: any) => r.acceptable))].filter(
-  (l) => !(l as string in criteria.criteria)
-);
-if (missing.length) throw new Error(`Kategorien fehlen in criteria.json: ${missing.join(", ")}`);
+export const shortHash = (data: string | Buffer) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 
-export const models: ModelConfig[] = JSON.parse(readFileSync("models.json", "utf8"));
+export const MODELS_FILE = "models.json";
+export const loadModels = () => readJson<ModelConfig[]>(MODELS_FILE);
+export const saveModels = (models: ModelConfig[]) => writeJson(MODELS_FILE, models);
 
-export const instructions = criteria.instructions + "\nRules:\n" + criteria.labeling_rules.map((r) => `- ${r}`).join("\n");
+// OpenRouter-compatible base URL (override to use a proxy or another compatible gateway)
+export const openRouterUrl = () => (process.env.OPENROUTER_URL ?? "https://openrouter.ai/api").replace(/\/$/, "");
 
 export function endpoint(m: ModelConfig) {
-    if (m.baseUrl === "ollama") {
-        return { url: process.env.OLLAMA_URL ?? "http://localhost:11434", headers: {} };
-    }
-    const key = process.env.OPENROUTER_API_KEY;
-    if (!key) throw new Error("OPENROUTER_API_KEY fehlt in .env");
-    return {
-        url: "https://openrouter.ai/api",
-        headers: { Authorization: `Bearer ${key}` }
-    }
+  if (m.baseUrl === "ollama") {
+    return { url: process.env.OLLAMA_URL ?? "http://localhost:11434", headers: {} };
+  }
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) throw new Error("OPENROUTER_API_KEY is missing: add it to .env or in the app under Settings");
+  return { url: openRouterUrl(), headers: { Authorization: `Bearer ${key}` } };
 }

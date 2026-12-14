@@ -1,3 +1,7 @@
-/node_modules
+node_modules/
 .env
-results/*.jsonl
+.DS_Store
+
+# Raw predictions are committed on purpose (the app and the reports read them).
+# Local archive of old runs, not published:
+projects/*/results/archive/

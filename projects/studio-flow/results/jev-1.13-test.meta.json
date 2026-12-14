@@ -1,0 +1,13 @@
+{
+  "model": {
+    "name": "jev-1.13",
+    "adapter": "systemone",
+    "baseUrl": "openrouter",
+    "model": "typesafe/jev-1.13"
+  },
+  "split": "test",
+  "criteriaHash": "60f2c7e31c4b",
+  "date": "2026-12-13T19:13:17.314Z",
+  "node": "v22.20.0",
+  "promptHash": "8b204340b63a"
+}

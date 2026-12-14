@@ -1,0 +1,48 @@
+{
+  "name": "Studio Flow",
+  "description": "Routing customer messages for a yoga studio into one of six intents.",
+  "datasets": ["data/dataset.json", "data/dataset_large.json", "data/dataset_de.json"],
+  "critical": {
+    "label": "escalate_to_human",
+    "title": "Missed escalations",
+    "description": "Messages that needed a human but were routed elsewhere. The most costly kind of error."
+  },
+  "examples": [
+    "My card failed and I am kinda annoyed, can I still come tonight?",
+    "Hi, is there a student discount for the monthly plan?",
+    "I was charged 89€ but the plan is 69€. Why?",
+    "can u take me off the list for sunday 10am? cant make it",
+    "I want to cancel. 😡",
+    "I didn't show up yesterday, will I be charged a no-show fee?",
+    "Meine Karte wurde abgelehnt, kann ich heute Abend trotzdem kommen?",
+    "Gibt es einen Rabatt für Studierende?"
+  ],
+  "generator": {
+    "context": "Customers write to a yoga studio called \"Studio Flow\".",
+    "language": "English (imperfect English is fine when the persona calls for it)",
+    "detailsHeading": "Studio details",
+    "primaryWins": [
+      ["escalate_to_human", "*"],
+      ["discount_code", "membership_question"]
+    ],
+    "details": [
+      {
+        "name": "Classes",
+        "count": 4,
+        "values": ["vinyasa", "yin", "hot yoga", "hatha", "ashtanga", "power yoga", "restorative", "prenatal yoga",
+          "kids yoga", "reformer pilates", "mat pilates", "aerial yoga", "meditation", "core flow", "gentle yoga", "sunset flow"]
+      },
+      { "name": "Teachers", "count": 2, "values": ["Maria", "Anna", "Tom", "Priya", "Lukas", "Sofia", "Kenji", "Amara"] },
+      {
+        "name": "Plans",
+        "count": 2,
+        "values": ["monthly unlimited", "10-class pass", "5-class pack", "intro month", "annual plan", "single drop-in"]
+      },
+      {
+        "name": "Events",
+        "count": 1,
+        "values": ["full moon flow", "mobility workshop", "beginners' series", "retreat day", "outdoor yoga in the park"]
+      }
+    ]
+  }
+}

@@ -1,169 +1,190 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { listProjects, loadProject, type Project } from "./project.js";
+import { coverageAt, mcnemar, type Rec } from "./metrics.js";
+import { listSplits, loadResults, loadRuns, rerunCommand, THRESHOLDS, type RunResult } from "./runs.js";
+import { leaderboardSvg } from "./svg.js";
 
-type Rec = {
-  id: string; model: string; predicted: string | null; expected: string; acceptable: string[];
-  ambiguous: boolean; correctStrict: boolean; correctLenient: boolean;
-  probabilities: Record<string, number> | null; latencyMs?: number; costUsd?: number; error: string | null;
-};
+const { values } = parseArgs({
+  options: {
+    project: { type: "string" }, // one project; default: every project
+    split: { type: "string" }, // one split; default: every split that has results
+    target: { type: "string", default: "99" }, // accuracy target for the "auto" column, in %
+  },
+});
+const target = Number(values.target);
 
-const { values } = parseArgs({ options: { split: { type: "string", default: "dev" } } });
-const split = values.split!;
-const labels: string[] = Object.keys(JSON.parse(readFileSync("data/criteria.json", "utf8")).criteria);
-const ESCALATE = "escalate_to_human";
+const fmt = (x: number | null | undefined, d = 1) => (x === null || x === undefined ? "–" : x.toFixed(d));
+const csvNum = (x: number | null, d = 1) => (x === null ? "" : x.toFixed(d));
+const today = new Date().toLocaleDateString("sv"); // YYYY-MM-DD, local time
+const STATUS_TEXT = { ok: "current", stale: "stale", incomplete: "incomplete", unknown: "unknown" } as const;
 
-// ---------- Load results: one file per model ----------
-const runs = new Map<string, Rec[]>();
-for (const f of readdirSync("results").filter((f) => f.endsWith(`-${split}.jsonl`))) {
-  const rows = readFileSync(`results/${f}`, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Rec);
-  runs.set(f.replace(`-${split}.jsonl`, ""), rows);
-}
-if (!runs.size) throw new Error(`No results for split=${split} in results/`);
+// Every pair of models compared on the same messages: McNemar test with a Bonferroni correction
+function headToHead(all: RunResult[], runs: Map<string, Rec[]>) {
+  if (all.length < 2) return "";
+  const pairs = (all.length * (all.length - 1)) / 2;
+  const alpha = 0.05 / pairs; // Bonferroni: stricter bar because we test several pairs
+  const name = (m: RunResult) =>
+    m.status.state === "stale" || m.status.state === "incomplete" ? `${m.model} (${m.status.state})` : m.model;
 
-// ---------- Helpers ----------
-const pct = (a: number, b: number) => (b ? (100 * a) / b : 0);
-const fmt = (x: number, d = 1) => x.toFixed(d);
-const top = (r: Rec) => (r.probabilities ? Math.max(...Object.values(r.probabilities)) : null);
-
-const quantile = (xs: number[], q: number) => {
-  const s = [...xs].sort((a, b) => a - b);
-  return s.length ? s[Math.min(s.length - 1, Math.ceil(q * s.length) - 1)] : 0;
-};
-
-// Wilson score interval: 95 % confidence interval for a proportion
-function wilson(correct: number, n: number, z = 1.96) {
-  if (!n) return [0, 0];
-  const p = correct / n;
-  const denom = 1 + (z * z) / n;
-  const center = (p + (z * z) / (2 * n)) / denom;
-  const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / denom;
-  return [100 * (center - half), 100 * (center + half)];
-}
-
-function macroF1(rows: Rec[]) {
-  const f1s = labels.map((l) => {
-    const tp = rows.filter((r) => r.predicted === l && r.expected === l).length;
-    const fp = rows.filter((r) => r.predicted === l && r.expected !== l).length;
-    const fn = rows.filter((r) => r.expected === l && r.predicted !== l).length;
-    return 2 * tp + fp + fn ? (2 * tp) / (2 * tp + fp + fn) : 0;
-  });
-  return f1s.reduce((a, b) => a + b, 0) / f1s.length;
-}
-
-// AUROC: how well the top probability separates correct from wrong answers (0.5 = random, 1.0 = perfect)
-function auroc(rows: Rec[]) {
-  const pos = rows.filter((r) => r.correctStrict).map((r) => top(r)!);
-  const neg = rows.filter((r) => !r.correctStrict).map((r) => top(r)!);
-  if (!pos.length || !neg.length) return null;
-  let wins = 0;
-  for (const p of pos) for (const n of neg) wins += p > n ? 1 : p === n ? 0.5 : 0;
-  return wins / (pos.length * neg.length);
-}
-
-// Expected Calibration Error over 10 bins of the top probability
-function calibration(model: string, rows: Rec[], csv: string[]) {
-  let ece = 0;
-  for (let b = 0; b < 10; b++) {
-    const lo = b / 10, hi = (b + 1) / 10;
-    const inBin = rows.filter((r) => { const t = top(r)!; return t >= lo && (b === 9 ? t <= hi : t < hi); });
-    if (!inBin.length) continue;
-    const avgConf = inBin.reduce((a, r) => a + top(r)!, 0) / inBin.length;
-    const acc = inBin.filter((r) => r.correctStrict).length / inBin.length;
-    ece += (inBin.length / rows.length) * Math.abs(acc - avgConf);
-    csv.push(`${model},${lo},${hi},${inBin.length},${fmt(avgConf, 3)},${fmt(acc, 3)}`);
-  }
-  return ece;
-}
-
-// ---------- Build report ----------
-const summaryCsv = [
-  "model,n,errors,strict,strict_ci_low,strict_ci_high,lenient,clear_strict,ambig_strict,ambig_lenient,macro_f1,missed_escalations,escalations_total,p50_ms,p95_ms,usd_per_1000,ece,auroc",
-];
-const thresholdCsv = ["model,threshold,coverage,accuracy_on_auto"];
-const calibrationCsv = ["model,bin_low,bin_high,count,avg_confidence,accuracy"];
-
-const summaryRows: { strict: number; line: string }[] = [];
-const details: string[] = [];
-
-for (const [model, rows] of runs) {
-  const n = rows.length;
-  const ok = rows.filter((r) => !r.error);
-  const clear = rows.filter((r) => !r.ambiguous);
-  const amb = rows.filter((r) => r.ambiguous);
-
-  const nStrict = rows.filter((r) => r.correctStrict).length;
-  const strict = pct(nStrict, n);
-  const [ciLo, ciHi] = wilson(nStrict, n);
-  const lenient = pct(rows.filter((r) => r.correctLenient).length, n);
-  const clearS = pct(clear.filter((r) => r.correctStrict).length, clear.length);
-  const ambS = pct(amb.filter((r) => r.correctStrict).length, amb.length);
-  const ambL = pct(amb.filter((r) => r.correctLenient).length, amb.length);
-  const f1 = macroF1(rows);
-
-  const escalTotal = rows.filter((r) => r.expected === ESCALATE).length;
-  const escalMissed = rows.filter((r) => r.expected === ESCALATE && r.predicted !== ESCALATE).length;
-
-  const lat = ok.map((r) => r.latencyMs ?? 0);
-  const p50 = quantile(lat, 0.5), p95 = quantile(lat, 0.95);
-  const cost = (ok.reduce((a, r) => a + (r.costUsd ?? 0), 0) / Math.max(ok.length, 1)) * 1000;
-
-  const withP = ok.filter((r) => r.probabilities);
-  const ece = withP.length ? calibration(model, withP, calibrationCsv) : null;
-  const auc = withP.length ? auroc(withP) : null;
-
-  summaryRows.push({
-    strict,
-    line: `| ${model} | ${n} | ${fmt(strict)} % (${fmt(ciLo)}–${fmt(ciHi)}) | ${fmt(lenient)} % | ${fmt(clearS)} % | ${fmt(ambS)} / ${fmt(ambL)} % | ${fmt(f1, 3)} | ${escalMissed}/${escalTotal} | ${p50} / ${p95} | ${fmt(cost, 4)} | ${ece === null ? "–" : fmt(ece, 3)} | ${auc === null ? "–" : fmt(auc, 3)} |`,
-  });
-  summaryCsv.push([
-    model, n, n - ok.length, fmt(strict), fmt(ciLo), fmt(ciHi), fmt(lenient), fmt(clearS), fmt(ambS), fmt(ambL),
-    fmt(f1, 3), escalMissed, escalTotal, p50, p95, fmt(cost, 4),
-    ece === null ? "" : fmt(ece, 3), auc === null ? "" : fmt(auc, 3),
-  ].join(","));
-
-  // Threshold table
-  let d = `### ${model}\n\n`;
-  if (withP.length) {
-    d += `| Threshold | Auto-handled | Accuracy on auto-handled |\n|---|---|---|\n`;
-    for (let i = 0; i <= 13; i++) {
-      const t = 0.3 + i * 0.05;
-      const auto = withP.filter((r) => top(r)! >= t - 1e-9);
-      const acc = pct(auto.filter((r) => r.correctStrict).length, auto.length);
-      d += `| ${fmt(t, 2)} | ${auto.length}/${n} (${fmt(pct(auto.length, n))} %) | ${auto.length ? fmt(acc) + " %" : "–"} |\n`;
-      thresholdCsv.push(`${model},${fmt(t, 2)},${fmt(pct(auto.length, n))},${auto.length ? fmt(acc) : ""}`);
+  let md = `## Head-to-head (McNemar test)\n\n`;
+  md += `Compares two models message by message. Only messages where exactly one of them is right count. `;
+  md += `If both were equally good, these would split 50/50. With ${pairs} comparison${pairs === 1 ? "" : "s"}, `;
+  md += `a difference counts as established at p < ${Number(alpha.toPrecision(2))} (Bonferroni).\n\n`;
+  md += `| Model A | Model B | Compared | Only A right | Only B right | p-value | Verdict |\n|---|---|---|---|---|---|---|\n`;
+  for (let i = 0; i < all.length; i++) {
+    for (let j = i + 1; j < all.length; j++) {
+      const a = all[i]!;
+      const b = all[j]!;
+      const r = mcnemar(runs.get(a.model) ?? [], runs.get(b.model) ?? []);
+      const compared = r.onlyA + r.onlyB + r.both + r.neither;
+      const pText = r.p < 0.0001 ? "< 0.0001" : r.p.toFixed(4);
+      const verdict =
+        r.p < alpha ? `**${r.onlyA > r.onlyB ? a.model : b.model} is better**` : "no established difference";
+      md += `| ${name(a)} | ${name(b)} | ${compared} | ${r.onlyA} | ${r.onlyB} | ${pText} | ${verdict} |\n`;
     }
-  } else {
-    d += `No probabilities → no threshold analysis.\n`;
   }
-
-  // Confusion matrix: rows = expected, columns = predicted
-  d += `\n**Confusion matrix** (row = expected, column = predicted)\n\n| | ${labels.join(" | ")} | invalid |\n|---|${labels.map(() => "---").join("|")}|---|\n`;
-  for (const e of labels) {
-    const row = rows.filter((r) => r.expected === e);
-    const cells = labels.map((p) => row.filter((r) => r.predicted === p).length);
-    const invalid = row.filter((r) => !r.predicted || !labels.includes(r.predicted)).length;
-    d += `| ${e} | ${cells.join(" | ")} | ${invalid} |\n`;
-  }
-  details.push(d);
+  return md + "\n";
 }
 
-// Best model first
-summaryRows.sort((a, b) => b.strict - a.strict);
+function report(p: Project, split: string, all: RunResult[], runs: Map<string, Rec[]>) {
+  const { bench, criteriaHash, labels } = p;
+  const crit = bench.critical;
+  const n = Math.max(...all.map((m) => m.status.total || m.n));
+  const problems = all.filter((m) => m.status.state === "stale" || m.status.state === "incomplete");
 
-let md = `# Studio Flow Benchmark – split: ${split}\n\nGenerated: ${new Date().toISOString()}\n\n`;
-md += `## Summary\n\n`;
-md += `| Model | n | Strict (95 % CI) | Lenient | Clear cases | Ambiguous strict / lenient | Macro-F1 | Missed escalations | p50 / p95 ms | $ per 1,000 | ECE | AUROC |\n`;
-md += `|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
-md += summaryRows.map((r) => r.line).join("\n") + "\n\n";
-md += `- **Strict**: prediction equals the expected label. The 95 % CI (Wilson) shows how much the number could move by chance; overlapping intervals mean the difference is not established.\n`;
-md += `- **Lenient**: prediction is one of the acceptable labels (only differs for ambiguous cases).\n`;
-md += `- **Missed escalations**: messages that needed a human but were routed elsewhere. The most costly kind of error.\n`;
-md += `- **ECE** (Expected Calibration Error): how far stated confidence is from actual accuracy, on average (0 = perfectly calibrated).\n`;
-md += `- **AUROC**: how well the top probability separates correct from wrong answers (0.5 = random, 1.0 = perfect). High AUROC = a confidence threshold catches the errors.\n\n`;
-md += `## Details per model\n\n${details.join("\n")}`;
+  let md = `# ${bench.name} – benchmark report (split: ${split})\n\n`;
+  md += `${bench.description} ${n.toLocaleString("en-US")} messages, ${all.length} models. `;
+  md += `Criteria \`${criteriaHash}\`, generated ${today}.\n\n`;
+  md += `![Leaderboard](leaderboard-${split}.svg)\n\n`;
 
-writeFileSync(`results/report-${split}.md`, md);
-writeFileSync(`results/summary-${split}.csv`, summaryCsv.join("\n"));
-writeFileSync(`results/thresholds-${split}.csv`, thresholdCsv.join("\n"));
-writeFileSync(`results/calibration-${split}.csv`, calibrationCsv.join("\n"));
-console.log(`Report written: results/report-${split}.md (+ 3 CSV files)`);
+  if (problems.length) {
+    md += `> [!WARNING]\n> Some runs are not comparable with the rest:\n`;
+    for (const m of problems) {
+      md += `> - **${m.model}**: ${m.status.reason}. ${m.status.state === "stale" ? "Re-run" : "Finish it"}: \`${rerunCommand(p, m.model, split, m.status.state === "stale")}\`\n`;
+    }
+    md += `\n`;
+  }
+
+  md += `## Summary\n\n`;
+  md += `| Model | Run | Strict (95 % CI) | Lenient | Clear | Ambiguous strict / lenient | Macro-F1 |${crit ? ` ${crit.title} |` : ""} Auto @ ${target} % | p50 / p95 ms | $ per 1,000 | ECE | AUROC |\n`;
+  md += `|---|---|---|---|---|---|---|${crit ? "---|" : ""}---|---|---|---|---|\n`;
+  for (const m of all) {
+    const auto = coverageAt(m, target);
+    md += `| ${m.model} | ${STATUS_TEXT[m.status.state]} | **${fmt(m.strict)} %** (${fmt(m.ciLow)}–${fmt(m.ciHigh)}) | ${fmt(m.lenient)} % | ${fmt(m.clearStrict)} % | ${fmt(m.ambigStrict)} / ${fmt(m.ambigLenient)} % | ${fmt(m.macroF1, 3)} |`;
+    if (crit) md += ` ${m.missedCritical}/${m.criticalTotal} |`;
+    md += ` ${auto ? `${fmt(auto.coverage)} % (t = ${auto.t.toFixed(2)})` : "–"} | ${m.p50} / ${m.p95} | ${fmt(m.usdPer1000, 4)} | ${fmt(m.ece, 3)} | ${fmt(m.auroc, 3)} |\n`;
+  }
+
+  md += `
+### How to read this
+
+- **Strict**: the prediction equals the expected label. The 95 % CI (Wilson) shows how much the number could move by chance; when two intervals overlap, the difference is not established.
+- **Lenient**: the prediction is one of the acceptable labels. Differs from strict only for ambiguous messages.
+- **Clear / Ambiguous**: strict accuracy on messages with one obvious label vs. messages that mix two needs.${crit ? `\n- **${crit.title}**: ${crit.description}` : ""}
+- **Auto @ ${target} %**: the largest share of messages a model can handle on its own while staying at least ${target} % correct, by only accepting answers above a confidence threshold t. Only for models that return probabilities.
+- **ECE** (expected calibration error): average gap between stated confidence and actual accuracy (0 = perfectly calibrated).
+- **AUROC**: how well the confidence separates right from wrong answers (0.5 = coin flip, 1.0 = perfect). High AUROC means a threshold catches the errors.
+
+`;
+  md += headToHead(all, runs);
+  md += `## Details per model\n`;
+
+  for (const m of all) {
+    const s = m.status;
+    md += `\n### ${m.model}\n\n`;
+    md += `Run ${STATUS_TEXT[s.state]}${s.reason ? ` (${s.reason})` : ""} · ${m.n} messages · ${m.errors} errors · ${m.invalid} invalid answers`;
+    md += ` · started ${s.date?.slice(0, 10) ?? "unknown"} · criteria \`${s.criteriaHash ?? "?"}\` · prompt \`${s.promptHash ?? "?"}\` · total cost $${m.totalUsd.toFixed(4)}\n\n`;
+
+    if (m.thresholds.length) {
+      md += `| Threshold | Handled automatically | Accuracy on those |\n|---|---|---|\n`;
+      for (const t of m.thresholds.filter((t) => t.t >= 0.3 && t.t <= 0.95 && Math.round(t.t * 100) % 5 === 0)) {
+        md += `| ${t.t.toFixed(2)} | ${t.count}/${m.n} (${fmt(t.coverage)} %) | ${t.accuracy === null ? "–" : fmt(t.accuracy) + " %"} |\n`;
+      }
+    } else {
+      md += `Returns no probabilities, so there is no threshold analysis.\n`;
+    }
+    md += `\n**Confusion matrix** (row = expected, column = predicted)\n\n| | ${labels.join(" | ")} | invalid |\n|---|${labels.map(() => "---").join("|")}|---|\n`;
+    m.confusion.forEach(
+      (row, i) =>
+        (md += `| **${labels[i]}** | ${row.map((v, j) => (i === j ? `**${v}**` : v ? String(v) : "·")).join(" | ")} |\n`),
+    );
+  }
+  return md;
+}
+
+// Writes report, leaderboard image and CSVs for one split of one project
+function writeSplit(p: Project, split: string): boolean {
+  const all = loadResults(p, split, THRESHOLDS);
+  if (!all.length) return false;
+
+  const summaryCsv = [
+    "model,status,n,errors,invalid,strict,strict_ci_low,strict_ci_high,lenient,clear_strict,ambig_strict,ambig_lenient,macro_f1,missed_critical,critical_total,auto_coverage,auto_threshold,p50_ms,p95_ms,usd_per_1000,ece,auroc",
+  ];
+  const thresholdCsv = ["model,threshold,coverage,accuracy_on_auto"];
+  const calibrationCsv = ["model,bin_low,bin_high,count,avg_confidence,accuracy"];
+  for (const m of all) {
+    const auto = coverageAt(m, target);
+    summaryCsv.push(
+      [
+        m.model,
+        m.status.state,
+        m.n,
+        m.errors,
+        m.invalid,
+        csvNum(m.strict),
+        csvNum(m.ciLow),
+        csvNum(m.ciHigh),
+        csvNum(m.lenient),
+        csvNum(m.clearStrict),
+        csvNum(m.ambigStrict),
+        csvNum(m.ambigLenient),
+        csvNum(m.macroF1, 3),
+        m.missedCritical ?? "",
+        m.criticalTotal ?? "",
+        auto ? csvNum(auto.coverage) : "",
+        auto ? auto.t.toFixed(2) : "",
+        m.p50,
+        m.p95,
+        csvNum(m.usdPer1000, 4),
+        csvNum(m.ece, 3),
+        csvNum(m.auroc, 3),
+      ].join(","),
+    );
+    for (const t of m.thresholds)
+      thresholdCsv.push(`${m.model},${t.t.toFixed(2)},${csvNum(t.coverage)},${csvNum(t.accuracy)}`);
+    for (const c of m.calibration)
+      calibrationCsv.push(`${m.model},${c.lo},${c.hi},${c.count},${c.avgConf.toFixed(3)},${c.accuracy.toFixed(3)}`);
+  }
+
+  const n = Math.max(...all.map((m) => m.status.total || m.n));
+  writeFileSync(p.file(`results/report-${split}.md`), report(p, split, all, loadRuns(p, split)));
+  writeFileSync(
+    p.file(`results/leaderboard-${split}.svg`),
+    leaderboardSvg(all, {
+      title: `${p.bench.name}: ${n.toLocaleString("en-US")} messages (split: ${split})`,
+      subtitle: `Strict accuracy with 95 % confidence interval, median latency, cost, and the share handled automatically at ≥ ${target} % accuracy`,
+      footer: `decision-bench · criteria ${p.criteriaHash} · ${today}`,
+      target,
+    }),
+  );
+  writeFileSync(p.file(`results/summary-${split}.csv`), summaryCsv.join("\n") + "\n");
+  writeFileSync(p.file(`results/thresholds-${split}.csv`), thresholdCsv.join("\n") + "\n");
+  writeFileSync(p.file(`results/calibration-${split}.csv`), calibrationCsv.join("\n") + "\n");
+
+  const flags = all.filter((m) => m.status.state !== "ok").map((m) => `${m.model}: ${m.status.state}`);
+  console.log(
+    `${p.dir}/results/report-${split}.md + leaderboard-${split}.svg + 3 CSV${flags.length ? `  (${flags.join(", ")})` : ""}`,
+  );
+  return true;
+}
+
+let written = 0;
+for (const slug of values.project ? [values.project] : listProjects().map((x) => x.slug)) {
+  const p = loadProject(slug);
+  for (const split of values.split ? [values.split] : listSplits(p)) {
+    if (writeSplit(p, split)) written++;
+    else console.warn(`${slug}: no results for split=${split}`);
+  }
+}
+if (!written) console.log("No results yet. Run a benchmark first: npm run bench -- --model all --split dev");

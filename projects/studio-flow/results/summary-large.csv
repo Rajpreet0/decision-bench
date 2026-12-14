@@ -1,0 +1,5 @@
+model,status,n,errors,invalid,strict,strict_ci_low,strict_ci_high,lenient,clear_strict,ambig_strict,ambig_lenient,macro_f1,missed_critical,critical_total,auto_coverage,auto_threshold,p50_ms,p95_ms,usd_per_1000,ece,auroc
+jev-1.13,ok,3004,0,0,98.1,97.5,98.5,98.7,98.6,95.6,99.2,0.981,3,527,96.9,0.70,170,224,0.0304,0.012,0.934
+gpt-4o-mini,ok,3004,0,0,96.9,96.2,97.5,99.2,99.1,85.9,99.8,0.969,5,527,,,679,921,0.0707,,
+kev-4b,ok,3004,0,0,94.7,93.8,95.5,97.9,97.8,79.3,98.6,0.947,19,527,81.5,0.71,523,707,0.0170,0.111,0.914
+kev-0.8b-local,ok,3004,0,0,84.3,82.9,85.5,89.2,87.9,65.7,95.6,0.841,42,527,26.8,0.73,525,639,0.0000,0.244,0.850

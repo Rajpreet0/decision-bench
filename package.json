@@ -1,20 +1,43 @@
 {
   "name": "decision-bench",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+  "private": true,
+  "description": "Watch LLMs and decision models race on your own classification task: accuracy with confidence intervals, how much you can automate safely, latency, cost and savings. Local app, your own OpenRouter key.",
+  "keywords": [
+    "llm",
+    "benchmark",
+    "classification",
+    "calibration",
+    "evaluation",
+    "openrouter",
+    "ollama"
+  ],
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "check": "tsx src/check.ts",
+    "try": "tsx src/try.ts",
+    "bench": "tsx src/run.ts",
+    "report": "tsx src/report.ts",
+    "gen:generate": "tsx src/gen/generate.ts",
+    "gen:label": "tsx src/gen/label.ts",
+    "gen:review": "tsx src/gen/review.ts",
+    "gen:build": "tsx src/gen/build.ts",
+    "typecheck": "tsc",
+    "ui": "tsx src/server.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
   "dependencies": {
     "dotenv": "^18.0.10"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decision Bench</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b1d21'/%3E%3Cpath d='M4 12V8M8 12V4M12 12V6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#/race">Decision Bench</a>
+      <select id="project" class="project-select" aria-label="Benchmark"></select>
+      <nav aria-label="Views">
+        <a href="#/race" data-view="race">Race</a>
+        <a href="#/arena" data-view="arena">Results</a>
+        <a href="#/playground" data-view="playground">Playground</a>
+        <a href="#/new" data-view="new">New benchmark</a>
+      </nav>
+      <div class="header-right">
+        <button class="pill" id="modelsBtn" title="Add or remove models"><span id="modelCount">Models</span></button>
+        <button class="pill" id="keyBtn" title="Your OpenRouter key, stored in .env on this computer">
+          <span class="led"></span><span id="keyLabel">API key</span>
+        </button>
+      </div>
+    </header>
+    <main id="main"></main>
+    <div id="overlay"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

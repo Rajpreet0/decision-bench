@@ -1,0 +1,19 @@
+{
+  "question": "inquiry_routing",
+  "type": "choice",
+  "instructions": "Classify the incoming customer message into the single most appropriate routing category based on the primary action or issue described. Choose the human escalation category whenever damaged goods, payment anomalies, or urgent disputes are mentioned.",
+  "criteria": {
+    "support_escalation": "Use when the customer reports damaged/defective merchandise, unboxing issues, unauthorized charges, double-billing, payment checkout errors, or explicitly demands human intervention.",
+    "order_status": "Use when the customer asks for standard tracking updates, dispatch timelines, or order confirmation details, provided the parcel is not severely delayed or lost.",
+    "delivery_issues": "Use when a shipment is marked delivered but not received, delayed past the estimated window, delivered to the wrong address, or stuck in carrier transit.",
+    "returns_and_exchanges": "Use when the customer wants to initiate a return, request a prepaid return label, exchange unworn shoes for a different size, or inquire about the refund window.",
+    "sizing_and_fit": "Use when the customer asks pre-purchase or general fitting advice, such as whether a sneaker model runs true to size, width inquiries, or regional size conversion charts.",
+    "promo_and_discounts": "Use when the customer has questions about discount codes, promo code errors at checkout, student discounts, or retroactive promotional adjustments."
+  },
+  "labeling_rules": [
+    "Escalation priority: If a message mentions damaged/defective goods, payment/billing errors, or charge disputes, assign support_escalation even if it also touches on returns or order tracking.",
+    "Transit delay vs. Status: If an order has missed its expected arrival date or the carrier tracking shows an exception or false delivery, route to delivery_issues instead of order_status.",
+    "Exchange intent: If a customer asks about a different size in the context of replacing an item they already received, classify as returns_and_exchanges rather than sizing_and_fit.",
+    "Coupon checkout issues: If a promo code fails at checkout, route to promo_and_discounts unless the customer's payment method was already charged, which requires support_escalation."
+  ]
+}

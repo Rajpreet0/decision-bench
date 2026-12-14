@@ -1,0 +1,87 @@
+{
+  "name": "Sneaker Support Dispatch",
+  "description": "Classifies incoming customer service messages for an online sneaker retailer to route them to automated workflows or human specialists.",
+  "datasets": [
+    "data/dataset.json"
+  ],
+  "critical": {
+    "label": "support_escalation",
+    "title": "Missed escalations",
+    "description": "Routing damaged goods or billing errors to automated queues frustrates customers, risks payment chargebacks, and violates return inspection policies."
+  },
+  "examples": [
+    "Yo i opened my Jordan 4 box and the right shoe has a huge tear on the collar foam plus scuffs everywhere, need a real person to fix this",
+    "Why was my credit card billed twice for order #99482? Please refund the extra $210 immediately",
+    "Tracking says my Dunks were delivered to front porch yesterday at 2pm but I was home and nobody dropped anything off.",
+    "Order #48291 placed on Tuesday, just wanted to check if it has shipped out yet? Haven't seen a tracking link.",
+    "These Sambas feel way too narrow on my feet, how do I swap them for a half size up?",
+    "Do the New Balance 990v6 run TTS or should I go down half a size? I usually wear a 10 in Nike.",
+    "Code KICKS20 says invalid at checkout even though the email says it should work until midnight tonight??",
+    "Package tracking for #33019 has been stuck on 'label created - awaiting carrier pickup' for 9 days now, is it lost?"
+  ],
+  "generator": {
+    "context": "Customers contact customer support for an online boutique sneaker retailer called SoleVault.",
+    "language": "English",
+    "detailsHeading": "SoleVault details",
+    "primaryWins": [
+      [
+        "support_escalation",
+        "*"
+      ],
+      [
+        "delivery_issues",
+        "order_status"
+      ],
+      [
+        "returns_and_exchanges",
+        "sizing_and_fit"
+      ]
+    ],
+    "details": [
+      {
+        "name": "Featured Silhouettes",
+        "count": 3,
+        "values": [
+          "Air Jordan 4 Retro",
+          "Dunk Low Retro",
+          "Yeezy Boost 350 V2",
+          "New Balance 990v6",
+          "Adidas Samba OG",
+          "Asics Gel-Kayano 14",
+          "Salomon XT-6",
+          "Nike Air Max 95",
+          "Travis Scott Jumpman Jack",
+          "Bape Sta Low"
+        ]
+      },
+      {
+        "name": "Couriers and Transit Tiers",
+        "count": 2,
+        "values": [
+          "UPS Ground",
+          "UPS Next Day Air",
+          "FedEx Home Delivery",
+          "FedEx 2Day",
+          "DHL Express Worldwide",
+          "USPS Priority Mail",
+          "LaserShip Regional",
+          "OnTrac Standard"
+        ]
+      },
+      {
+        "name": "Active Promo Campaigns",
+        "count": 2,
+        "values": [
+          "WELCOME10",
+          "KICKS20",
+          "STUDENTBEAT",
+          "DROPDAYFREE",
+          "SUMMERSOLE15",
+          "VIPEARLYACCESS",
+          "HOLIDAYHEAT",
+          "FREESHIP99"
+        ]
+      }
+    ]
+  }
+}

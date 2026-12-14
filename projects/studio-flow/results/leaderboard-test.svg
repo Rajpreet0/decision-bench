@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="352" viewBox="0 0 880 352" role="img" aria-label="Studio Flow: 200 messages (split: test)">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+.bg{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.border{fill:none;stroke:rgba(11,11,11,.10)}
+.f0{fill:#257de0}.k0{stroke:#257de0}.f1{fill:#f47230}.k1{stroke:#f47230}.f2{fill:#00b894}.k2{stroke:#00b894}.f3{fill:#f2a600}.k3{stroke:#f2a600}.f4{fill:#ee7fac}.k4{stroke:#ee7fac}.f5{fill:#008a17}.k5{stroke:#008a17}.f6{fill:#6a4ce2}.k6{stroke:#6a4ce2}.f7{fill:#ec4647}.k7{stroke:#ec4647}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.border{stroke:rgba(255,255,255,.10)}.f0{fill:#338ced}.k0{stroke:#338ced}.f1{fill:#e76624}.k1{stroke:#e76624}.f2{fill:#00a888}.k2{stroke:#00a888}.f3{fill:#d28e05}.k3{stroke:#d28e05}.f4{fill:#e24d8b}.k4{stroke:#e24d8b}.f5{fill:#0aac23}.k5{stroke:#0aac23}.f6{fill:#9887ef}.k6{stroke:#9887ef}.f7{fill:#eb6263}.k7{stroke:#eb6263}}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="879" height="351" rx="12"/><rect class="border" x="0.5" y="0.5" width="879" height="351" rx="12"/>
+<text class="ink" x="24" y="38" font-size="18" font-weight="600">Studio Flow: 200 messages (split: test)</text>
+<text class="ink2" x="24" y="62" font-size="13">Strict accuracy with 95 % confidence interval, median latency, cost, and the share handled automatically at ≥ 99 % accuracy</text>
+<text class="ink2" x="24" y="96" font-size="12">Model</text>
+<text class="ink2" x="220" y="96" font-size="12">Strict accuracy, 95 % CI</text>
+<text class="ink2" x="690" y="96" font-size="12" text-anchor="end">p50 latency</text>
+<text class="ink2" x="770" y="96" font-size="12" text-anchor="end">$ / 1,000</text>
+<text class="ink2" x="856" y="96" font-size="12" text-anchor="end">Auto @ 99 %</text>
+<line class="grid" x1="220" x2="220" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="220" y="308" font-size="11" text-anchor="middle">75 %</text>
+<line class="grid" x1="283.2" x2="283.2" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="283.2" y="308" font-size="11" text-anchor="middle">80 %</text>
+<line class="grid" x1="346.4" x2="346.4" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="346.4" y="308" font-size="11" text-anchor="middle">85 %</text>
+<line class="grid" x1="409.6" x2="409.6" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="409.6" y="308" font-size="11" text-anchor="middle">90 %</text>
+<line class="grid" x1="472.8" x2="472.8" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="472.8" y="308" font-size="11" text-anchor="middle">95 %</text>
+<line class="grid" x1="536" x2="536" y1="112" y2="288" stroke-width="1"/>
+<text class="ink2 num" x="536" y="308" font-size="11" text-anchor="middle">100 %</text>
+<line class="axis" x1="220" x2="536" y1="288" y2="288" stroke-width="1"/>
+<g><title>jev-1.13: 94.5 % strict (95 % CI 90.4–96.9), n = 200</title>
+<circle class="f1" cx="29" cy="134" r="5"/>
+<text class="ink" x="42" y="139" font-size="14" font-weight="500">jev-1.13<tspan class="ink2" font-weight="400" font-size="12"></tspan></text>
+<line class="k1" x1="414.9240634750575" x2="496.83493370706816" y1="134" y2="134" stroke-width="2" stroke-linecap="round"/>
+<line class="k1" x1="414.9240634750575" x2="414.9240634750575" y1="129" y2="139" stroke-width="2" stroke-linecap="round"/>
+<line class="k1" x1="496.83493370706816" x2="496.83493370706816" y1="129" y2="139" stroke-width="2" stroke-linecap="round"/>
+<circle class="bg" cx="466.48" cy="134" r="8"/>
+<circle class="f1" cx="466.48" cy="134" r="6"/>
+<text class="ink num" x="550" y="139" font-size="14" font-weight="600">94.5 %</text>
+<text class="ink num" x="690" y="139" font-size="13" text-anchor="end">174 ms</text>
+<text class="ink num" x="770" y="139" font-size="13" text-anchor="end">$0.030</text>
+<text class="ink num" x="856" y="139" font-size="13" text-anchor="end">88.0 %</text>
+</g>
+<g><title>kev-4b: 92.5 % strict (95 % CI 88.0–95.4), n = 200</title>
+<line class="grid" x1="24" x2="856" y1="156" y2="156" stroke-width="1"/>
+<circle class="f2" cx="29" cy="178" r="5"/>
+<text class="ink" x="42" y="183" font-size="14" font-weight="500">kev-4b<tspan class="ink2" font-weight="400" font-size="12"></tspan></text>
+<line class="k2" x1="384.2636281617233" x2="477.888223079633" y1="178" y2="178" stroke-width="2" stroke-linecap="round"/>
+<line class="k2" x1="384.2636281617233" x2="384.2636281617233" y1="173" y2="183" stroke-width="2" stroke-linecap="round"/>
+<line class="k2" x1="477.888223079633" x2="477.888223079633" y1="173" y2="183" stroke-width="2" stroke-linecap="round"/>
+<circle class="bg" cx="441.2" cy="178" r="8"/>
+<circle class="f2" cx="441.2" cy="178" r="6"/>
+<text class="ink num" x="550" y="183" font-size="14" font-weight="600">92.5 %</text>
+<text class="ink num" x="690" y="183" font-size="13" text-anchor="end">613 ms</text>
+<text class="ink num" x="770" y="183" font-size="13" text-anchor="end">$0.016</text>
+<text class="ink num" x="856" y="183" font-size="13" text-anchor="end">57.5 %</text>
+</g>
+<g><title>gpt-4o-mini: 92.0 % strict (95 % CI 87.4–95.0), n = 200 (stale)</title>
+<line class="grid" x1="24" x2="856" y1="200" y2="200" stroke-width="1"/>
+<circle class="f3" cx="29" cy="222" r="5"/>
+<text class="ink" x="42" y="227" font-size="14" font-weight="500">gpt-4o-mini<tspan class="ink2" font-weight="400" font-size="12"> (stale)</tspan></text>
+<line class="k3" x1="376.74802089896446" x2="473.0020438571994" y1="222" y2="222" stroke-width="2" stroke-linecap="round"/>
+<line class="k3" x1="376.74802089896446" x2="376.74802089896446" y1="217" y2="227" stroke-width="2" stroke-linecap="round"/>
+<line class="k3" x1="473.0020438571994" x2="473.0020438571994" y1="217" y2="227" stroke-width="2" stroke-linecap="round"/>
+<circle class="bg" cx="434.88" cy="222" r="8"/>
+<circle class="bg k3" cx="434.88" cy="222" r="5" stroke-width="2"/>
+<text class="ink num" x="550" y="227" font-size="14" font-weight="600">92.0 %</text>
+<text class="ink num" x="690" y="227" font-size="13" text-anchor="end">718 ms</text>
+<text class="ink num" x="770" y="227" font-size="13" text-anchor="end">$0.039</text>
+<text class="ink num" x="856" y="227" font-size="13" text-anchor="end">–</text>
+</g>
+<g><title>kev-0.8b-local: 85.0 % strict (95 % CI 79.4–89.3), n = 200</title>
+<line class="grid" x1="24" x2="856" y1="244" y2="244" stroke-width="1"/>
+<circle class="f0" cx="29" cy="266" r="5"/>
+<text class="ink" x="42" y="271" font-size="14" font-weight="500">kev-0.8b-local<tspan class="ink2" font-weight="400" font-size="12"></tspan></text>
+<line class="k0" x1="275.5440300310788" x2="400.58102393239096" y1="266" y2="266" stroke-width="2" stroke-linecap="round"/>
+<line class="k0" x1="275.5440300310788" x2="275.5440300310788" y1="261" y2="271" stroke-width="2" stroke-linecap="round"/>
+<line class="k0" x1="400.58102393239096" x2="400.58102393239096" y1="261" y2="271" stroke-width="2" stroke-linecap="round"/>
+<circle class="bg" cx="346.4" cy="266" r="8"/>
+<circle class="f0" cx="346.4" cy="266" r="6"/>
+<text class="ink num" x="550" y="271" font-size="14" font-weight="600">85.0 %</text>
+<text class="ink num" x="690" y="271" font-size="13" text-anchor="end">514 ms</text>
+<text class="ink num" x="770" y="271" font-size="13" text-anchor="end">$0</text>
+<text class="ink num" x="856" y="271" font-size="13" text-anchor="end">42.0 %</text>
+</g>
+<text class="ink2" x="24" y="334" font-size="11">decision-bench · criteria 60f2c7e31c4b · 2026-12-14</text>
+</svg>
