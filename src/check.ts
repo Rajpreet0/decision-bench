@@ -88,6 +88,7 @@ function checkProject(p: Project) {
 
   console.log(`\nResults (projects/${p.slug}/results/)`);
   const resultSplits = listSplits(p);
+  if (bench.frozen) ok("frozen: saved runs cannot be deleted or run again");
   if (!resultSplits.length)
     console.log(
       `  none yet. Next: npm run bench -- --project ${p.slug} --model all --split ${[...splitCounts.keys()][0] ?? "dev"}`,
@@ -97,8 +98,8 @@ function checkProject(p: Project) {
     const fine = runs.filter((r) => r.status.state === "ok").map((r) => r.model);
     if (fine.length) ok(`${split}: ${fine.join(", ")}`);
     for (const r of runs.filter((x) => x.status.state !== "ok")) {
-      const fix =
-        r.status.state === "unknown" ? "" : ` → ${rerunCommand(p, r.model, split, r.status.state === "stale")}`;
+      const command = r.status.state === "unknown" ? null : rerunCommand(p, r.model, split, r.status.state === "stale");
+      const fix = command ? ` → ${command}` : "";
       warn(`${split}: ${r.model} is ${r.status.state} (${r.status.reason})${fix}`);
     }
   }

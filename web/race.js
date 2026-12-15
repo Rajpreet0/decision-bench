@@ -434,7 +434,7 @@ export async function renderRace(main, params) {
       .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === ui.mode)));
     $("#duration").classList.toggle("hidden", live);
     $("#toggles").classList.toggle("hidden", !live);
-    $("#freshWrap").classList.toggle("hidden", !live);
+    $("#freshWrap").classList.toggle("hidden", !live || cfg.frozen);
     $("#clockLabel").textContent = live ? "Elapsed" : "Real time";
     if (!live) $("#hint").textContent = "Plays back saved results with their real latencies.";
     else if (cfg.settings.openrouterKey) $("#hint").textContent = "Uses your API key. Models run in parallel.";

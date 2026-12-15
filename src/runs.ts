@@ -10,9 +10,11 @@ const FILE_RE = /^(.+)-([a-z0-9_]+)\.jsonl$/; // <model>-<split>.jsonl
 // Confidence thresholds 0.00, 0.01 … 1.00 for the "how much can be automated" analysis
 export const THRESHOLDS = Array.from({ length: 101 }, (_, i) => i / 100);
 
-// The command that brings a run up to date
+// The command that brings a run up to date, or null if the project is frozen and the run has to stay as it is
 export const rerunCommand = (p: Project, model: string, split: string, fresh: boolean) =>
-  `npm run bench -- --project ${p.slug} --model ${model} --split ${split}${fresh ? " --fresh" : ""}`;
+  fresh && p.bench.frozen
+    ? null
+    : `npm run bench -- --project ${p.slug} --model ${model} --split ${split}${fresh ? " --fresh" : ""}`;
 
 export type RunStatus = {
   state: "ok" | "stale" | "incomplete" | "unknown";

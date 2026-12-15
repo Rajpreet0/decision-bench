@@ -52,6 +52,11 @@ export async function runModel(
   const { out, meta: metaPath } = resultFiles(p, m.name, split);
   mkdirSync(p.file("results"), { recursive: true });
 
+  if (opts.fresh && p.bench.frozen && existsSync(out)) {
+    throw new Error(
+      `${m.name}: the results of ${p.bench.name} are frozen. Remove "frozen" from ${p.file("benchmark.json")} to run again.`,
+    );
+  }
   if (opts.fresh) {
     rmSync(out, { force: true });
     rmSync(metaPath, { force: true });
@@ -66,7 +71,9 @@ export async function runModel(
       prev.datasetHash && prev.datasetHash !== dh && "dataset",
     ].filter(Boolean);
     if (changed.length)
-      throw new Error(`${m.name}: earlier results used a different ${changed.join(" + ")}. Start fresh to run again.`);
+      throw new Error(
+        `${m.name}: earlier results used a different ${changed.join(" + ")}. ${p.bench.frozen ? "They are frozen and stay as they are." : "Start fresh to run again."}`,
+      );
   }
 
   // Resume: skip ids that are already in the results file

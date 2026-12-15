@@ -11,6 +11,7 @@ export type Criteria = {
 export type Benchmark = {
   name: string;
   description: string;
+  frozen?: boolean; // published results: saved runs cannot be deleted or run again
   datasets: string[];
   critical: { label: string; title: string; description: string } | null;
   examples: string[];

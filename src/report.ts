@@ -61,7 +61,9 @@ function report(p: Project, split: string, all: RunResult[], runs: Map<string, R
   if (problems.length) {
     md += `> [!WARNING]\n> Some runs are not comparable with the rest:\n`;
     for (const m of problems) {
-      md += `> - **${m.model}**: ${m.status.reason}. ${m.status.state === "stale" ? "Re-run" : "Finish it"}: \`${rerunCommand(p, m.model, split, m.status.state === "stale")}\`\n`;
+      const command = rerunCommand(p, m.model, split, m.status.state === "stale");
+      const fix = command ? ` ${m.status.state === "stale" ? "Re-run" : "Finish it"}: \`${command}\`` : "";
+      md += `> - **${m.model}**: ${m.status.reason}.${fix}\n`;
     }
     md += `\n`;
   }

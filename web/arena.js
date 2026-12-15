@@ -181,7 +181,8 @@ export async function renderArena(main, params) {
     }
     const items = bad.map((m) => {
       const action = m.status.state === "stale" ? "Re-run" : "Finish it";
-      return `<li>${modelTag(m.model)}: ${esc(m.status.reason)}. ${action} with <code>${esc(m.rerun)}</code></li>`;
+      const fix = m.rerun ? ` ${action} with <code>${esc(m.rerun)}</code>` : "";
+      return `<li>${modelTag(m.model)}: ${esc(m.status.reason)}.${fix}</li>`;
     });
     $("#banner").innerHTML = `
       <div class="banner">

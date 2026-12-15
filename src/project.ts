@@ -54,8 +54,9 @@ export function loadProject(slug = defaultProjectSlug()): Project {
   }
   const file = (rel: string) => join(dir, rel);
   const bench = readJson<Benchmark>(file("benchmark.json"));
-  const raw = readFileSync(file("criteria.json"));
-  const criteria = JSON.parse(raw.toString("utf8")) as Criteria;
+  // Git on Windows may check files out with CRLF; the fingerprint must be the same on every machine
+  const raw = readFileSync(file("criteria.json"), "utf8").replace(/\r\n/g, "\n");
+  const criteria = JSON.parse(raw) as Criteria;
   return {
     slug,
     dir,

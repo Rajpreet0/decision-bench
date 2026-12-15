@@ -85,6 +85,7 @@ The large set was built with the same pipeline as the app: a generator model out
 - **Model types**: `chat` models (any chat-completions model) return a label as JSON. `systemone` models (`POST /v1/systemone`, via OpenRouter or a local Ollama) return a probability for every category.
 - **Latency** is measured per message after a warm-up call and includes the network round trip; it depends on the connection, the provider's routing and, for local models, the hardware. **Cost** comes from the provider's usage data.
 - **Reproducibility**: each run stores hashes of the criteria, the prompt and the dataset. If one of them changes, the run is marked as stale in the app, the reports and `npm run check`, and is not resumed. Raw predictions are committed, so all numbers can be recomputed.
+- **Frozen results**: `"frozen": true` in `benchmark.json` protects published results. Saved runs cannot be deleted or run again; new models can still be added. Studio Flow is frozen.
 
 ## Security
 

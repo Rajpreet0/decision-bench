@@ -1,6 +1,7 @@
 {
   "name": "Studio Flow",
   "description": "Routing customer messages for a yoga studio into one of six intents.",
+  "frozen": true,
   "datasets": ["data/dataset.json", "data/dataset_large.json", "data/dataset_de.json"],
   "critical": {
     "label": "escalate_to_human",

@@ -392,6 +392,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       labels: p.labels,
       criteria: p.criteria.criteria,
       critical: p.bench.critical,
+      frozen: !!p.bench.frozen,
       examples: p.bench.examples,
       splits: datasetSplits(p),
       resultSplits: listSplits(p),

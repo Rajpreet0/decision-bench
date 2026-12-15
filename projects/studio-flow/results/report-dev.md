@@ -1,12 +1,12 @@
 # Studio Flow – benchmark report (split: dev)
 
-Routing customer messages for a yoga studio into one of six intents. 50 messages, 4 models. Criteria `60f2c7e31c4b`, generated 2026-12-14.
+Routing customer messages for a yoga studio into one of six intents. 50 messages, 4 models. Criteria `60f2c7e31c4b`, generated 2026-12-15.
 
 ![Leaderboard](leaderboard-dev.svg)
 
 > [!WARNING]
 > Some runs are not comparable with the rest:
-> - **gpt-4o-mini**: prompt changed since this run. Re-run: `npm run bench -- --project studio-flow --model gpt-4o-mini --split dev --fresh`
+> - **gpt-4o-mini**: prompt changed since this run.
 
 ## Summary
 
